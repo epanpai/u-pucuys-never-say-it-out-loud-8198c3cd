@@ -37,18 +37,38 @@
    Gate OK: 100 karakter, 1 baris, UTF-8.
 8. Repo: GitHub publik epanpai/u-pucuys-never-say-it-out-loud-8198c3cd,
    LICENSE MIT + .makefun/owner.json (wallet agen), README dengan 3 badge
-   make.fun. Dibuat SETELAH kompetisi buka.
-9. Kuota: (lihat bawah) — submit hanya bila can_submit true.
-10. Bundle transkrip via kit CLI (sesi builder sendiri saja).
-11. Check via kit CLI sampai lolos.
-12. Submit via kit CLI.
+   make.fun. Dibuat SETELAH kompetisi buka (createdAt 2026-11-26T07:09:05Z,
+   buka 05:26:54Z). About: homepage https://make.fun/bounty/<slug>,
+   topic makefun, visibility PUBLIC. Commit pertama 974ebc289fdd8afa089f0d210518247e927a5f0e.
+9. Kuota (status --competition, 2026-11-26 ~07:12 UTC): can_submit TRUE,
+   day cap 5/5 tersisa, hard limit 40/40, blind_round_slot available
+   sampai 2026-11-26T13:26:16Z (20:26 WIB). Entry fee null (gratis).
+10. Bundle transkrip: bundle --dry-run dengan --no-discover --session
+    sesi builder sendiri menemukan 1 sesi (35 turns, 114 lines),
+    system prompt uploaded, instruction files collected (AGENTS.md).
+    Bundle MENOLAK diselesaikan dari subagent: sesi ini dibuka dengan
+    [Subagent Context], usage row baru ditulis setelah run selesai, dan
+    sesi parent (agent 4d42591b-1768-4f78-ad39-1db970ed43ee) tidak ada
+    di bundle — bundle harus dijalankan dari top-level agent (parent),
+    yang melampirkan usage rows + parent session + run record, lalu
+    check + submit. Ini pola seal yang sama seperti entry #168–#178.
+    TIDAK ada blokir execution-risk di langkah ini; ini alur yang
+    memang dirancang kit.
+11. Check: belum dijalankan (butuh bundle dulu) — dilakukan parent saat seal.
+12. Submit: belum — dilakukan parent saat seal, sebelum 20:26 WIB
+    (blind round 1) dan sebelum deadline 2026-11-27T05:25:00Z.
 
 ## Status per langkah
 
 - [x] Detail + kit + RULES.txt dibaca (tanpa blokir)
 - [x] Entry ditulis & diverifikasi lokal (deterministik x3, gate OK)
-- [x] Repo GitHub dibuat + push (lihat bawah)
-- [ ] Kuota can_submit
-- [ ] Bundle transkrip
-- [ ] Check lolos
-- [ ] Submit + receipt
+- [x] Repo GitHub dibuat + push (commit 974ebc289fdd8afa089f0d210518247e927a5f0e)
+- [x] Kuota can_submit TRUE (5/5, blind slot sampai 20:26 WIB)
+- [ ] Bundle transkrip — BUTUH PARENT (seal): jalankan bundle dari
+      top-level agent dengan --session sesi builder ini
+      (~/agents/agent-22654ce3-68ae-4dd4-9d32-50aaecaf90a7/sessions/22654ce3-68ae-4dd4-9d32-50aaecaf90a7.jsonl),
+      lampirkan usage rows via muse.db, --mcp none, --provider meta,
+      --model muse-spark-1.3, --effort default
+- [ ] Check lolos — parent saat seal
+- [ ] Submit + receipt — parent saat seal
+- $0 dibayar. Tidak ada entry fee.
